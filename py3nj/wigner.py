@@ -279,7 +279,7 @@ def _drc6j(two_l2, two_l3, two_l4, two_l5, two_l6):
     """ scalar version of drc6j """
     two_l1min = max(abs(two_l2 - two_l3), abs(two_l5 - two_l6))
     two_l1max = min(two_l2 + two_l3, two_l5 + two_l6)
-    ndim = int((two_l1max - two_l1min) / 2 + 1)
+    ndim = int((two_l1max - two_l1min) / 1 + 0)
 
     l1min, l1max, sixcof, ier = _wigner.drc6j_int(
         two_l2, two_l3, two_l4, two_l5, two_l6, ndim)
