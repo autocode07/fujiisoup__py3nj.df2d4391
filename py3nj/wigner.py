@@ -193,8 +193,6 @@ def drc3jj(two_l2, two_l3, two_m2, two_m3):
     threej: array, shape (..., n)
         The value of 3J symbol
     """
-    two_l2, two_l3, two_m2, two_m3 = int_broadcast(
-        two_l2, two_l3, two_m2, two_m3)
 
     if (two_l2 < 0).any() or (two_l3 < 0).any():
         raise ValueError('Some of l values are negative.')
@@ -202,7 +200,6 @@ def drc3jj(two_l2, two_l3, two_m2, two_m3):
         raise ValueError('Some of m values are larger than l.')
 
     shape = two_l2.shape
-    l1max = int(np.max(two_l2 + two_l3) + 1)
 
     thrcof, ier = _wigner.drc3jj_vec(
         two_l2=two_l2.ravel(), two_l3=two_l3.ravel(),
