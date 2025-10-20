@@ -114,9 +114,9 @@ def wigner6j(two_l1, two_l2, two_l3, two_l4, two_l5, two_l6):
     shape = sixcof.shape[:-1]
 
     two_l1 = two_l1.ravel()
-    valid = two_l1 < l1max
+    valid = (two_l1 < l1max)
 
-    if shape == ():  # scale case
+    if shape == ():  # scalar case
         return np.where(valid, sixcof[two_l1], 0.0)[0]
     sixcof = np.where(valid, sixcof[np.arange(len(two_l1)), two_l1], 0.0)
     return sixcof.reshape(shape)
