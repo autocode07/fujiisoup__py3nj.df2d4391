@@ -219,16 +219,6 @@ def _drc3jj(two_l2, two_l3, two_m2, two_m3):
 
     l1min, l1max, thrcof, ier = _wigner.drc3jj_int(
         two_l2, two_l3, two_m2, two_m3, ndim)
-    if ier == 1:
-        raise ValueError('Either L2.LT.ABS(M2) or L3.LT.ABS(M3).')
-    elif ier == 2:
-        raise ValueError('Either L2+ABS(M2) or L3+ABS(M3) non-integer.')
-    elif ier == 3:
-        raise ValueError('L1MAX-L1MIN not an integer.')
-    elif ier == 4:
-        raise ValueError('L1MAX less than L1MIN.')
-    elif ier == 5:
-        raise ValueError('NDIM less than L1MAX-L1MIN+1.')
 
     return np.arange(l1min, l1min + ndim * 2, 2), thrcof
 
