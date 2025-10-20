@@ -72,7 +72,7 @@ def wigner3j(two_l1, two_l2, two_l3, two_m1, two_m2, two_m3):
     shape = thrcof.shape[:-1]
 
     two_l1 = two_l1.ravel()
-    valid = (two_l1 < l1max) * ((two_m1 + two_m2 + two_m3).ravel() == 0)
+    valid = (two_l1 < l1max) * ((two_m1 + two_m2 - two_m3).ravel() == 0)
 
     if shape == ():  # scale case
         return np.where(valid, thrcof[two_l1], 0.0)[0]
