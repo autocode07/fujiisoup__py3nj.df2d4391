@@ -292,6 +292,6 @@ def _drc6j(two_l2, two_l3, two_l4, two_l5, two_l6):
         raise ValueError('ABS(L4-L5).LE.L3.LE.L4+L5 must be satisfied.')
     elif ier == 4:
         raise ValueError('L1MAX-L1MIN must be a non-negative integer, '
-                         'where L1MAX=MIN(L2+L3,L5+L6) and'  'L1MIN=MAX(ABS(L2-L3),ABS(L5-L6)).')
+                         'where L1MAX=MIN(L2+L3,L5+L6) and L1MIN=MAX(ABS(L2-L3),ABS(L5-L6)).')
 
     return np.arange(l1min, l1min + ndim * 2, 2), sixcof
