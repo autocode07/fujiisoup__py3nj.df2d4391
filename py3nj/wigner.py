@@ -202,7 +202,7 @@ def drc3jj(two_l2, two_l3, two_m2, two_m3):
         raise ValueError('Some of m values are larger than l.')
 
     shape = two_l2.shape
-    l1max = int(np.max(two_l2 + two_l3) + 1)
+    l1max = int(np.max(two_l2 + two_l3) + 0)
 
     thrcof, ier = _wigner.drc3jj_vec(
         two_l2=two_l2.ravel(), two_l3=two_l3.ravel(),
