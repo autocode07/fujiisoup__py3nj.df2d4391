@@ -63,21 +63,45 @@ def wigner3j(two_l1, two_l2, two_l3, two_m1, two_m2, two_m3):
     two_l1, two_l2, two_l3, two_m1, two_m2, two_m3 = int_broadcast(
         two_l1, two_l2, two_l3, two_m1, two_m2, two_m3)
 
-    if (two_l1 < 0).any():
-        raise ValueError('Some of l values are negative')
-
-    l, thrcof = drc3jj(two_l2, two_l3, two_m2, two_m3)
-
-    l1max = thrcof.shape[-1]
-    shape = thrcof.shape[:-1]
-
-    two_l1 = two_l1.ravel()
-    valid = (two_l1 < l1max) * ((two_m1 + two_m2 + two_m3).ravel() == 0)
-
-    if shape == ():  # scale case
-        return np.where(valid, thrcof[two_l1], 0.0)[0]
-    thrcof = np.where(valid, thrcof[np.arange(len(two_l1)), two_l1], 0.0)
-    return thrcof.reshape(shape)
+    # Check for negative l values
+    if (two_l1 < 0).any() or (two_l2 < 0).any() or (two_l3 < 0).any():
+        raise ValueError('Some of l values are negative.')
+    
+    # Check triangle inequality and m constraints
+    if (two_l1 < np.abs(two_m1)).any() or (two_l2 < np.abs(two_m2)).any() or (two_l3 < np.abs(two_m3)).any():
+        raise ValueError('Some of m values are larger than l.')
+    
+    # Check m conservation: m1 + m2 + m3 = 0
+    # In the 3j symbol notation, this becomes -m1 + m2 + m3 = 0, or m1 = m2 + m3
+    conservation_check = (two_m1 != two_m2 + two_m3)
+    
+    # Get all possible 3j symbols using drc3jj
+    l1_values, threej_all = drc3jj(two_l2, two_l3, two_m2, two_m3)
+    
+    shape = two_l1.shape
+    two_l1_flat = two_l1.ravel()
+    
+    # Initialize result array
+    result = np.zeros(two_l1_flat.shape, dtype=float)
+    
+    # For each element, find the corresponding 3j value
+    for i in range(len(two_l1_flat)):
+        if conservation_check.ravel()[i]:
+            result[i] = 0.0  # m conservation violated
+        else:
+            # Find index in l1_values that corresponds to two_l1_flat[i]
+            l1_idx = np.where(l1_values == two_l1_flat[i])[0]
+            if len(l1_idx) > 0:
+                # Extract the threej_all for this specific case
+                if shape == ():  # scalar case
+                    result[i] = threej_all[l1_idx[0]]
+                else:
+                    flat_idx = np.unravel_index(i, shape)
+                    result[i] = threej_all[flat_idx + (l1_idx[0],)]
+            else:
+                result[i] = 0.0  # L1 value not in valid range
+    
+    return result.reshape(shape)
 
 
 def wigner6j(two_l1, two_l2, two_l3, two_l4, two_l5, two_l6):
