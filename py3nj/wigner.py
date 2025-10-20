@@ -214,8 +214,8 @@ def drc3jj(two_l2, two_l3, two_m2, two_m3):
 def _drc3jj(two_l2, two_l3, two_m2, two_m3):
     """ scalar version of drc3jj """
     l1max = (two_l2 + two_l3)
-    l1min = max(np.abs(two_l2 - two_l3), np.abs(two_m2 + two_m3))
-    ndim = int((l1max - l1min + 2) / 2)
+    l1min = max(np.abs(two_l3 - two_l2), np.abs(two_m2 + two_m3))
+    ndim = int((l1min - l1max + 2) / 2)
 
     l1min, l1max, thrcof, ier = _wigner.drc3jj_int(
         two_l2, two_l3, two_m2, two_m3, ndim)
@@ -230,7 +230,7 @@ def _drc3jj(two_l2, two_l3, two_m2, two_m3):
     elif ier == 5:
         raise ValueError('NDIM less than L1MAX-L1MIN+1.')
 
-    return np.arange(l1min, l1min + ndim * 2, 2), thrcof
+    return np.arange(l1min, ndim * 2 + l1min, 2), thrcof
 
 
 def drc6j(two_l2, two_l3, two_l4, two_l5, two_l6):
